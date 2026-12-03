@@ -445,9 +445,32 @@ export default function Dashboard() {
 
         </section>
 
-        {/* Footer timestamp */}
-        <footer className={`mt-8 text-center text-xs ${ui.faint}`}>
-          {t('appName')} · {new Date().getFullYear()}
+        <footer className={`mt-8 border-t px-3 py-6 text-center text-sm leading-relaxed ${ui.divider} ${ui.text}`}>
+          <p className="font-medium">
+            {t('appName')} · {lang === 'ar'
+              ? 'تنظيم مناوبات الطوارئ والتسليم السريري'
+              : 'Emergency department shift management and clinical handover'}
+          </p>
+          <p className="mx-auto mt-2 max-w-prose">
+            {lang === 'ar'
+              ? 'لأغراض تنظيم العمل والتعليم. اتبع إجراءات التسليم المعتمدة والسياسات المحلية، ولا تُدخل بيانات مرضى يمكن التعرف عليهم في النسخة العامة.'
+              : 'For workflow and educational use. Follow approved handover procedures and local policies. Do not enter identifiable patient data in the public build.'}
+          </p>
+          <p className="mt-4 font-semibold">
+            {lang === 'ar'
+              ? 'تطوير د. شاهين أحمد'
+              : 'Developed by Dr. Shaheen Ahmed'}
+          </p>
+          <a
+            className="mt-2 inline-block rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+            href="https://github.com/ShaheenMedTech"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {lang === 'ar'
+              ? 'الملف الشخصي على GitHub (يفتح في نافذة جديدة)'
+              : 'GitHub profile (opens in a new window)'}
+          </a>
         </footer>
 
       </div>
