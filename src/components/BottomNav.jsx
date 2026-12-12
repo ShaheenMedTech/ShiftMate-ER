@@ -14,18 +14,18 @@ import {
 import { useApp } from '../hooks/useApp'
 
 const mainItems = [
-  { path: '/', label: 'Dashboard', icon: BarChart3 },
-  { path: '/shift', label: 'Shift', icon: Clock3 },
-  { path: '/cases', label: 'Cases', icon: ClipboardList },
-  { path: '/tasks', label: 'Tasks', icon: ClipboardList },
+  { path: '/', label: 'Dashboard', ar: 'الرئيسية', icon: BarChart3 },
+  { path: '/shift', label: 'Shift', ar: 'المناوبة', icon: Clock3 },
+  { path: '/cases', label: 'Cases', ar: 'الحالات', icon: ClipboardList },
+  { path: '/tasks', label: 'Tasks', ar: 'المهام', icon: ClipboardList },
 ]
 
 const moreItems = [
-  { path: '/reminders', label: 'Reminders', icon: Bell },
-  { path: '/handover', label: 'Handover', icon: Handshake },
-  { path: '/notes', label: 'Notes', icon: FileText },
-  { path: '/history', label: 'History', icon: History },
-  { path: '/settings', label: 'Settings', icon: Settings },
+  { path: '/reminders', label: 'Reminders', ar: 'التذكيرات', icon: Bell },
+  { path: '/handover', label: 'Handover', ar: 'التسليم', icon: Handshake },
+  { path: '/notes', label: 'Notes', ar: 'الملاحظات', icon: FileText },
+  { path: '/history', label: 'History', ar: 'السجل', icon: History },
+  { path: '/settings', label: 'Settings', ar: 'الإعدادات', icon: Settings },
 ]
 
 function NavItem({ item, ui, lang, onClick }) {
@@ -37,7 +37,7 @@ function NavItem({ item, ui, lang, onClick }) {
       end={item.path === '/'}
       onClick={onClick}
       className={({ isActive }) =>
-        `flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition md:justify-start ${
+        `flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs transition md:flex-row md:gap-2 md:px-3 md:text-sm md:justify-start ${
           isActive
             ? 'bg-white/10 font-medium'
             : `${ui.sub} hover:bg-white/5`
@@ -45,7 +45,7 @@ function NavItem({ item, ui, lang, onClick }) {
       }
     >
       <Icon size={18} />
-      <span>{lang === 'ar' ? item.label : item.label}</span>
+      <span>{lang === 'ar' ? item.ar : item.label}</span>
     </NavLink>
   )
 }
@@ -61,9 +61,9 @@ export default function BottomNav() {
   return (
     <>
       <nav
-        className={`relative z-20 w-full shrink-0 border-r ${ui.divider} ${ui.navBg} md:w-56`}
+        className={`relative z-20 w-full shrink-0 border-b md:border-b-0 md:border-e ${ui.divider} ${ui.navBg} md:w-56`}
       >
-        <div className="flex gap-2 p-3 md:flex-col">
+        <div className="grid grid-cols-5 gap-1 p-2 md:flex md:flex-col md:gap-2 md:p-3">
           {mainItems.map((item) => (
             <NavItem
               key={item.path}
@@ -76,7 +76,7 @@ export default function BottomNav() {
           <button
             type="button"
             onClick={() => setMoreOpen((value) => !value)}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition md:flex-none md:justify-start ${
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs transition md:flex-row md:gap-2 md:px-3 md:text-sm md:justify-start ${
               isMoreActive || moreOpen
                 ? 'bg-white/10 font-medium'
                 : `${ui.sub} hover:bg-white/5`

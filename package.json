@@ -1,25 +1,41 @@
 {
   "name": "shiftmate-er",
-  "version": "1.0.0",
+  "version": "1.1.1",
+  "description": "Emergency Department shift management and clinical handover application.",
+  "author": "Dr. Shaheen Ahmed",
+  "license": "MIT",
   "private": true,
+  "homepage": "https://shaheenmedtech.github.io/ShiftMate-ER/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShaheenMedTech/ShiftMate-ER.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ShaheenMedTech/ShiftMate-ER/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "tauri": "tauri"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
+    "@vitejs/plugin-react": "^6.2.1",
     "date-fns": "^4.1.0",
-    "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.3",
-    "vite": "^5.4.10"
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "vite": "^8.3.6"
   },
   "devDependencies": {
-    "autoprefixer": "^10.5.4",
-    "postcss": "^8.5.26",
-    "tailwindcss": "^3.4.17"
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tauri-apps/cli": "^2.12.4",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.3.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
   }
 }
