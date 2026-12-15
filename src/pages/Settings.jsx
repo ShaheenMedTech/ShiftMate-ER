@@ -1,6 +1,7 @@
 import React from 'react'
 import { Globe2, Moon, Sun, Database } from 'lucide-react'
 import { useApp } from '../hooks/useApp'
+import InstallApp from '../components/InstallApp'
 
 export default function Settings() {
   const { ui, lang, setLang, dark, setDark } = useApp()
@@ -163,6 +164,8 @@ export default function Settings() {
               </div>
             </div>
           </section>
+
+          <InstallApp />
         </div>
 
         <div className={`mt-6 text-xs ${ui.faint}`}>

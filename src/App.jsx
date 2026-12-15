@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route } from 'react-router-dom'
 import { AppProvider, useApp } from './hooks/useApp'
 import { auth } from './lib/auth'
 import BottomNav from './components/BottomNav'
+import { usePwaInstall } from './pwa-install'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Shift from './pages/Shift'
@@ -20,6 +21,7 @@ import Drugs from './pages/tools/Drugs'
 
 function Shell() {
   const { ui } = useApp()
+  usePwaInstall()
   const [authState, setAuthState] = useState(() => (auth.isAuthenticated() ? 'in' : 'checking'))
 
   useEffect(() => {
