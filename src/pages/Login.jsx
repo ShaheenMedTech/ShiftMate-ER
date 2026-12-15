@@ -27,7 +27,7 @@ export default function Login() {
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-            className={`rounded-lg px-3 py-2 text-sm ${ui.sub} hover:bg-white/5`}
+            className={`rounded-lg px-3 py-2 text-sm ${ui.sub} hover:bg-surface-high`}
           >
             {lang === 'en' ? 'العربية' : 'English'}
           </button>

@@ -229,7 +229,7 @@ export default function Notes() {
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className={`rounded-lg p-1 ${ui.sub} hover:bg-white/5`}
+                className={`rounded-lg p-1 ${ui.sub} hover:bg-surface-high`}
                 aria-label={lang === 'ar' ? 'مسح البحث' : 'Clear search'}
               >
                 <X size={16} />
@@ -249,7 +249,7 @@ export default function Notes() {
         ) : notes.length === 0 ? (
           <section className={`rounded-2xl p-8 ${ui.card}`}>
             <div className="flex flex-col items-center py-10 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
                 <FileText size={28} />
               </div>
 
@@ -318,7 +318,7 @@ export default function Notes() {
                       type="button"
                       onClick={() => editNote(note)}
                       disabled={saving}
-                      className={`rounded-lg px-2.5 py-2 text-xs ${ui.sub} hover:bg-white/5 disabled:opacity-40`}
+                      className={`rounded-lg px-2.5 py-2 text-xs ${ui.sub} hover:bg-surface-high disabled:opacity-40`}
                     >
                       {lang === 'ar' ? 'تعديل' : 'Edit'}
                     </button>

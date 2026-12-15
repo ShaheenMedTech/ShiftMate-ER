@@ -82,7 +82,7 @@ export default function History() {
         <div className="mb-6 grid gap-4 sm:grid-cols-2">
           <div className={`rounded-2xl p-5 ${ui.card}`}>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-high">
                 <CalendarClock size={19} />
               </div>
 
@@ -102,7 +102,7 @@ export default function History() {
 
           <div className={`rounded-2xl p-5 ${ui.card}`}>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-high">
                 <Clock3 size={19} />
               </div>
 
@@ -129,7 +129,7 @@ export default function History() {
           </div>
         ) : completedShifts.length === 0 ? (
           <section className={`rounded-2xl p-10 text-center ${ui.card}`}>
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
               <HistoryIcon size={28} />
             </div>
 
@@ -153,7 +153,7 @@ export default function History() {
               </h2>
             </div>
 
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-outline-variant">
               {completedShifts.map((shift) => (
                 <article key={shift.id} className="p-5">
                   <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

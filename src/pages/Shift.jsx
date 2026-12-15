@@ -207,7 +207,7 @@ export default function Shift() {
         ) : (
           <section className={`rounded-2xl p-6 md:p-8 ${ui.card}`}>
             <div className="flex flex-col items-center py-10 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
                 <LogIn size={28} />
               </div>
 

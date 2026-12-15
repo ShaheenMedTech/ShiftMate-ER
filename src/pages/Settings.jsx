@@ -51,8 +51,8 @@ export default function Settings() {
                 onClick={() => setLang('ar')}
                 className={`flex items-center gap-3 rounded-xl border px-4 py-4 text-left transition ${
                   lang === 'ar'
-                    ? 'border-white/30 bg-white/10'
-                    : `${ui.divider} hover:bg-white/5`
+                    ? 'border-primary/60 bg-primary/15 text-primary'
+                    : `${ui.divider} hover:bg-surface-high`
                 }`}
               >
                 <Globe2 size={20} />
@@ -68,8 +68,8 @@ export default function Settings() {
                 onClick={() => setLang('en')}
                 className={`flex items-center gap-3 rounded-xl border px-4 py-4 text-left transition ${
                   lang === 'en'
-                    ? 'border-white/30 bg-white/10'
-                    : `${ui.divider} hover:bg-white/5`
+                    ? 'border-primary/60 bg-primary/15 text-primary'
+                    : `${ui.divider} hover:bg-surface-high`
                 }`}
               >
                 <Globe2 size={20} />
@@ -123,7 +123,7 @@ export default function Settings() {
 
               <div
                 className={`flex h-9 w-9 items-center justify-center rounded-lg ${
-                  dark ? 'bg-white/10' : 'bg-slate-100'
+                  dark ? 'bg-surface-high' : 'bg-slate-100'
                 }`}
               >
                 {dark ? <Moon size={17} /> : <Sun size={17} />}

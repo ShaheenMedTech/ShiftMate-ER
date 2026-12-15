@@ -229,7 +229,7 @@ export default function Tasks() {
         ) : tasks.length === 0 ? (
           <section className={`rounded-2xl p-8 ${ui.card}`}>
             <div className="flex flex-col items-center py-10 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
                 <ClipboardList size={28} />
               </div>
 

@@ -154,8 +154,8 @@ export default function Handover() {
                 <Check size={15} strokeWidth={3} />
               </span>
             ) : (
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20">
-                <span className="h-2 w-2 rounded-full bg-white/40" />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-on-surface-variant/40">
+                <span className="h-2 w-2 rounded-full bg-on-surface-variant/50" />
               </span>
             )}
           </button>
@@ -174,7 +174,7 @@ export default function Handover() {
                 className={`rounded-full px-2 py-0.5 text-[11px] ${
                   item.priority === 'urgent'
                     ? 'bg-red-500/10 text-red-400'
-                    : `${ui.faint} bg-white/5`
+                    : `${ui.faint} bg-surface-low`
                 }`}
               >
                 {priorityLabel}
@@ -322,7 +322,7 @@ export default function Handover() {
         ) : handovers.length === 0 ? (
           <section className={`rounded-2xl p-8 ${ui.card}`}>
             <div className="flex flex-col items-center py-10 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
                 <ClipboardCheck size={28} />
               </div>
 
