@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { Pill, Search } from 'lucide-react'
 import { useApp } from '../../hooks/useApp'
 import { Page, ToolHeader, ClinicalNotice, Segmented, useL } from '../../components/tools'
+import { SHOW_DOSES } from '../../lib/doses'
 
 // Weight-based calculator shell. Every dose field is intentionally empty (null).
 // TODO(verify): fill dosePerKg (mg/kg), maxDose (mg) and concentration (mg/mL) per drug and
@@ -36,6 +37,7 @@ const DRUGS = [
 const fmt = (n) => (Number.isFinite(n) ? Number(n.toFixed(2)).toString() : '—')
 
 function calc(values, weight) {
+  if (!SHOW_DOSES) return { dose: null, volume: null }
   const { dosePerKg, maxDose, concentration } = values || {}
   if (dosePerKg == null || !(weight > 0)) return { dose: null, volume: null }
   let dose = dosePerKg * weight
@@ -79,10 +81,15 @@ export default function Drugs() {
         subtitle={L('Weight-based calculator', 'حاسبة حسب الوزن')}
       />
       <ClinicalNotice>
-        {L(
-          'Dose values are empty until reviewed and entered from a named source.',
-          'قيم الجرعات فارغة حتى تُراجَع وتُدخَل من مصدر معتمد.',
-        )}
+        {SHOW_DOSES
+          ? L(
+              'Dose values are empty until reviewed and entered from a named source.',
+              'قيم الجرعات فارغة حتى تُراجَع وتُدخَل من مصدر معتمد.',
+            )
+          : L(
+              'Doses are hidden in the web version. Use the desktop app or your departmental protocol.',
+              'الجرعات مخفية في نسخة الويب. استخدم تطبيق سطح المكتب أو بروتوكول القسم.',
+            )}
       </ClinicalNotice>
 
       <section className={`mb-4 grid gap-3 rounded-2xl p-4 sm:grid-cols-2 ${ui.card}`}>
@@ -165,8 +172,8 @@ export default function Drugs() {
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {field(L('Dose / kg', 'الجرعة / كغ'), fmt(v.dosePerKg ?? NaN), 'mg/kg')}
-                {field(L('Concentration', 'التركيز'), fmt(v.concentration ?? NaN), 'mg/mL')}
+                {field(L('Dose / kg', 'الجرعة / كغ'), SHOW_DOSES ? fmt(v.dosePerKg ?? NaN) : '—', 'mg/kg')}
+                {field(L('Concentration', 'التركيز'), SHOW_DOSES ? fmt(v.concentration ?? NaN) : '—', 'mg/mL')}
                 {field(L('Dose', 'الجرعة'), fmt(r.dose ?? NaN), 'mg')}
                 {field(L('Volume', 'الحجم'), fmt(r.volume ?? NaN), 'mL')}
               </div>
