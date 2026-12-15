@@ -20,7 +20,7 @@ export default function ToolsHub() {
       to: '/tools/trauma',
       icon: ShieldPlus,
       title: L('Trauma checklist', 'قائمة فحص الإصابات'),
-      sub: L('C-ABCDE primary survey and adjuncts', 'المسح الأولي C-ABCDE والفحوصات المساعدة'),
+      sub: L('xABCDE primary survey (ATLS 11) and adjuncts', 'المسح الأولي xABCDE (ATLS 11) والفحوصات المساعدة'),
     },
     {
       to: '/tools/drugs',

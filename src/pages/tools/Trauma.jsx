@@ -3,14 +3,14 @@ import { ShieldPlus, Play, Pause, RotateCcw, ChevronDown, Check } from 'lucide-r
 import { useApp } from '../../hooks/useApp'
 import { Page, ToolHeader, ClinicalNotice, useL, useStopwatch, formatClock } from '../../components/tools'
 
-// Structure follows the ATLS primary survey with catastrophic haemorrhage first (C-ABCDE).
-// TODO(verify): review item wording against ATLS (current edition) and the local trauma policy.
+// ATLS 11th edition (ACS, 2025) primary survey: xABCDE, with exsanguinating external
+// haemorrhage controlled first. Wording reviewed and approved by Dr. Shaheen Ahmed (Dec 2026).
 const SECTIONS = [
   {
     id: 'c',
-    letter: 'C',
-    en: 'Catastrophic haemorrhage',
-    ar: 'النزف الكارثي',
+    letter: 'x',
+    en: 'Exsanguinating external haemorrhage',
+    ar: 'النزف الخارجي المميت',
     items: [
       { en: 'Direct pressure applied', ar: 'تطبيق ضغط مباشر' },
       { en: 'Tourniquet / haemostatic packing if needed', ar: 'رباط ضاغط / حشو مرقئ عند الحاجة' },
@@ -20,12 +20,13 @@ const SECTIONS = [
   {
     id: 'a',
     letter: 'A',
-    en: 'Airway with C-spine protection',
-    ar: 'مجرى الهواء مع حماية الفقرات العنقية',
+    en: 'Airway with spinal motion restriction',
+    ar: 'مجرى الهواء مع تقييد حركة العمود الفقري',
     items: [
       { en: 'Airway patent / talking', ar: 'مجرى الهواء مفتوح / يتكلم' },
-      { en: 'C-spine immobilised', ar: 'تثبيت الفقرات العنقية' },
+      { en: 'Selective spinal motion restriction; manual in-line stabilisation during intubation', ar: 'تقييد انتقائي لحركة العمود الفقري؛ تثبيت يدوي على الخط أثناء التنبيب' },
       { en: 'Definitive airway needed?', ar: 'هل يحتاج مجرى هواء نهائياً؟' },
+      { en: 'Resuscitate shock before RSI; video laryngoscopy preferred', ar: 'عالج الصدمة قبل التنبيب السريع؛ منظار الحنجرة المرئي مفضّل' },
     ],
   },
   {
@@ -47,6 +48,7 @@ const SECTIONS = [
     items: [
       { en: 'HR, BP, capillary refill recorded', ar: 'تسجيل النبض والضغط وامتلاء الشعيرات' },
       { en: 'Two large-bore IV/IO access', ar: 'خطان وريديان/عظميان واسعان' },
+      { en: 'Damage control resuscitation: permissive hypotension, early blood products, limit crystalloid', ar: 'إنعاش التحكم بالضرر: ضغط منخفض مقصود، ونقل دم مبكر، وتقليل المحاليل البلورية' },
       { en: 'Bloods and crossmatch sent', ar: 'إرسال التحاليل والتوافق الدموي' },
       { en: 'Bleeding sources: chest, abdomen, pelvis, long bones, external', ar: 'مصادر النزف: الصدر، البطن، الحوض، العظام الطويلة، الخارج' },
     ],
@@ -115,7 +117,7 @@ export default function Trauma() {
       <ToolHeader
         icon={ShieldPlus}
         title={L('Trauma checklist', 'قائمة فحص الإصابات')}
-        subtitle={L('Primary survey · C-ABCDE', 'المسح الأولي · C-ABCDE')}
+        subtitle={L('Primary survey · xABCDE (ATLS 11)', 'المسح الأولي · xABCDE (ATLS 11)')}
       />
       <ClinicalNotice />
 
