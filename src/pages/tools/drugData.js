@@ -1,7 +1,8 @@
 // Drug doses for the calculator. Values approved by Dr. Shaheen Ahmed (Dec 2026) from the
 // sources named on each regimen. Do not change a value without the physician's review.
 //
-// Each population (adult / paeds) is an array of regimens, or null when no reviewed value exists.
+// Each population (adult / paeds) is an array of regimens, or null when no reviewed value exists
+// (a missing key means the drug is not used in that group).
 // Regimen kinds:
 //   perKg  – dose per kg (min–max), optional cap in the same unit as the calculated dose
 //   fixed  – fixed dose, not weight-based
@@ -53,13 +54,13 @@ export const DRUGS = [
   },
   {
     id: 'noradrenaline', cat: 'pressors', name: 'Noradrenaline', route: 'IV infusion',
-    adult: null,
+    adult: [{ kind: 'rateKg', min: 0.05, max: 0.1, unit: 'mcg', note: 'Starting rate; titrate to target MAP 65 mmHg; usual maximum 1 mcg/kg/min', source: 'Nova Scotia EHS Norepinephrine protocol; NHS Scotland CEM norepinephrine guide' }],
     paeds: [{ kind: 'rateKg', min: 0.05, max: 0.1, unit: 'mcg', note: 'Starting rate; titrate to a maximum of 2 mcg/kg/min', source: 'StatPearls, Norepinephrine' }],
   },
   {
     id: 'adrenaline-inf', cat: 'pressors', name: 'Adrenaline (infusion)', route: 'IV infusion',
     adult: [{ kind: 'rate', min: 2, max: 10, unit: 'mcg', source: 'ED Quick Reference ACLS (OGH), AHA bradycardia algorithm' }],
-    paeds: null,
+    paeds: [{ kind: 'rateKg', min: 0.03, max: 0.2, unit: 'mcg', note: 'Hypotensive shock; upper limit varies with the clinical scenario', source: 'AHA PALS Reference Card change notice (2021)' }],
   },
   {
     id: 'phenylephrine', cat: 'pressors', name: 'Phenylephrine (push dose)', route: 'IV',
@@ -77,7 +78,7 @@ export const DRUGS = [
   },
   {
     id: 'morphine', cat: 'analgesia', name: 'Morphine', route: 'IV',
-    adult: null,
+    adult: [{ kind: 'perKg', min: 0.1, unit: 'mg', note: 'Starting dose for acute pain; titrate', source: 'NEJM Journal Watch Emergency Medicine (2007); Turk J Emerg Med (2018)' }],
     paeds: [{ kind: 'perKg', min: 0.1, unit: 'mg', source: 'MDedge Emergency Medicine, pediatric procedural sedation' }],
   },
   {
