@@ -2,11 +2,13 @@ import React, { useState } from 'react'
 import { HeartPulse, Play, Pause, RotateCcw, Zap, Syringe, Activity, Wind, CircleCheck, Copy, Trash2 } from 'lucide-react'
 import { useApp } from '../../hooks/useApp'
 import { Page, ToolHeader, ClinicalNotice, Segmented, useL, useStopwatch, formatClock } from '../../components/tools'
+import DecisionTree from './DecisionTree'
+import { SHOW_DOSES } from '../../lib/doses'
 
-// Source: AHA Adult Cardiac Arrest Algorithm (Guidelines for CPR and ECC).
-// TODO(verify): confirm wording and intervals against the current AHA update and local protocol.
+// Source: AHA Adult Cardiac Arrest Algorithm, cross-checked against the physician-reviewed
+// ED Quick Reference app (ACLS, OGH): rhythm check every 2 min, epinephrine every 3–5 min.
 const CPR_CYCLE_SEC = 120
-const EPI_WINDOW_SEC = [180, 300] // "every 3–5 minutes" TODO(verify)
+const EPI_WINDOW_SEC = [180, 300] // every 3–5 minutes: due at 3, overdue at 5
 
 const EVENTS = [
   { id: 'shock', icon: Zap, en: 'Shock', ar: 'صدمة' },
@@ -278,17 +280,6 @@ function ResusTimer() {
   )
 }
 
-function Pending() {
-  const { ui } = useApp()
-  const L = useL()
-  // TODO(verify): add bradycardia, tachycardia and post-ROSC content from a named source after clinical review.
-  return (
-    <div className={`rounded-2xl p-6 text-center text-sm ${ui.card} ${ui.sub}`}>
-      {L('Content pending clinical review.', 'المحتوى بانتظار المراجعة السريرية.')}
-    </div>
-  )
-}
-
 export default function Acls() {
   const L = useL()
   const [tab, setTab] = useState('arrest')
@@ -301,7 +292,9 @@ export default function Acls() {
         subtitle={L('Adult cardiac arrest · AHA', 'توقف القلب لدى البالغين · AHA')}
       />
       <ClinicalNotice>
-        {L('Doses are intentionally not shown here. Use your departmental protocol.', 'لا تُعرض الجرعات هنا عمداً. استخدم بروتوكول القسم.')}
+        {SHOW_DOSES
+          ? L('Quick reference only. It does not replace the department\'s approved protocol.', 'مرجع سريع فقط، ولا يغني عن بروتوكول القسم المعتمد.')
+          : L('Doses are hidden in the web version. Use the desktop app or your departmental protocol.', 'الجرعات مخفية في نسخة الويب. استخدم تطبيق سطح المكتب أو بروتوكول القسم.')}
       </ClinicalNotice>
       <ResusTimer />
       <div className="mb-4">
@@ -314,10 +307,11 @@ export default function Acls() {
             { value: 'brady', label: L('Bradycardia', 'بطء القلب') },
             { value: 'tachy', label: L('Tachycardia', 'تسرّع القلب') },
             { value: 'rosc', label: L('Post-ROSC', 'ما بعد عودة النبض') },
+            { value: 'acs', label: L('ACS', 'المتلازمة التاجية') },
           ]}
         />
       </div>
-      {tab === 'arrest' ? <ArrestFlow /> : <Pending />}
+      {tab === 'arrest' ? <ArrestFlow /> : <DecisionTree key={tab} treeId={tab} />}
     </Page>
   )
 }
