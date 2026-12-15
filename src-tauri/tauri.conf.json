@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "ShiftMate Er",
+        "title": "ShiftMate ER",
         "width": 800,
         "height": 600,
         "resizable": true,
@@ -26,6 +26,8 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "category": "Medical",
+    "shortDescription": "Emergency Department shift management and clinical handover",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
