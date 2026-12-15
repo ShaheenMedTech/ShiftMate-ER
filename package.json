@@ -36,7 +36,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@tauri-apps/cli": "^2.13.0",
-    "postcss": "^8.5.28",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "vite-plugin-pwa": "^2.0.0"
   },
