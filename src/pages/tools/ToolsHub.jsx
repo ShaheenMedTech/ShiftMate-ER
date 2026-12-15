@@ -26,7 +26,7 @@ export default function ToolsHub() {
       to: '/tools/drugs',
       icon: Pill,
       title: L('Drug doses', 'جرعات الأدوية'),
-      sub: L('Weight-based calculator (values pending review)', 'حاسبة حسب الوزن (القيم بانتظار المراجعة)'),
+      sub: L('Weight-based calculator', 'حاسبة حسب الوزن'),
     },
   ]
 
