@@ -13,6 +13,10 @@ import Handover from './pages/Handover'
 import Notes from './pages/Notes'
 import History from './pages/History'
 import Settings from './pages/Settings'
+import ToolsHub from './pages/tools/ToolsHub'
+import Acls from './pages/tools/Acls'
+import Trauma from './pages/tools/Trauma'
+import Drugs from './pages/tools/Drugs'
 
 function Shell() {
   const { ui } = useApp()
@@ -45,6 +49,10 @@ function Shell() {
           <Route path="/notes" element={<Notes />} />
           <Route path="/history" element={<History />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/tools" element={<ToolsHub />} />
+          <Route path="/tools/acls" element={<Acls />} />
+          <Route path="/tools/trauma" element={<Trauma />} />
+          <Route path="/tools/drugs" element={<Drugs />} />
         </Routes>
       </main>
     </div>

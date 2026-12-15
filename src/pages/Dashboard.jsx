@@ -33,7 +33,7 @@ function StatCard({ icon: Icon, label, value, sub, href, ui }) {
           )}
         </div>
 
-        <div className="rounded-xl bg-white/10 p-2.5">
+        <div className="rounded-xl bg-surface-high p-2.5">
           <Icon size={19} />
         </div>
       </div>
@@ -46,7 +46,7 @@ function StatCard({ icon: Icon, label, value, sub, href, ui }) {
 function EmptyState({ icon: Icon, title, text, action, to, ui }) {
   return (
     <div className={`rounded-2xl p-6 text-center ${ui.card}`}>
-      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-surface-high">
         <Icon size={20} />
       </div>
 
@@ -140,7 +140,7 @@ export default function Dashboard() {
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <div className="rounded-xl bg-white/10 p-2">
+              <div className="rounded-xl bg-surface-high p-2">
                 <Stethoscope size={20} />
               </div>
 
@@ -178,7 +178,7 @@ export default function Dashboard() {
                 className={`flex h-11 w-11 items-center justify-center rounded-full ${
                   activeShift
                     ? 'bg-emerald-500/15 text-emerald-400'
-                    : 'bg-white/10'
+                    : 'bg-surface-high'
                 }`}
               >
                 <Activity size={21} />
@@ -213,7 +213,7 @@ export default function Dashboard() {
 
             <Link
               to="/shift"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/5"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant px-4 py-2.5 text-sm font-medium transition-colors hover:bg-surface-high"
             >
               <Clock3 size={16} />
 
@@ -342,7 +342,7 @@ export default function Dashboard() {
                       </p>
                     </div>
 
-                    <span className="shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-xs">
+                    <span className="shrink-0 rounded-lg bg-surface-high px-2.5 py-1 text-xs">
                       {item.status || 'active'}
                     </span>
                   </div>
@@ -411,7 +411,7 @@ export default function Dashboard() {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           done
                             ? 'bg-emerald-500/15 text-emerald-400'
-                            : 'bg-white/10'
+                            : 'bg-surface-high'
                         }`}
                       >
                         <CheckCircle2 size={16} />

@@ -160,7 +160,7 @@ export default function Reminders() {
               <Check size={15} strokeWidth={3} />
             </span>
           ) : (
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-on-surface-variant/40">
               <Bell size={13} className={ui.sub} />
             </span>
           )}
@@ -281,7 +281,7 @@ export default function Reminders() {
         ) : reminders.length === 0 ? (
           <section className={`rounded-2xl p-8 ${ui.card}`}>
             <div className="flex flex-col items-center py-10 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
                 <Bell size={28} />
               </div>
 

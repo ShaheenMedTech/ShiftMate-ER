@@ -10,6 +10,7 @@ import {
   FileText,
   History,
   Settings,
+  Wrench,
 } from 'lucide-react'
 import { useApp } from '../hooks/useApp'
 
@@ -22,6 +23,7 @@ const mainItems = [
 
 const moreItems = [
   { path: '/reminders', label: 'Reminders', ar: 'التذكيرات', icon: Bell },
+  { path: '/tools', label: 'Tools', ar: 'الأدوات', icon: Wrench },
   { path: '/handover', label: 'Handover', ar: 'التسليم', icon: Handshake },
   { path: '/notes', label: 'Notes', ar: 'الملاحظات', icon: FileText },
   { path: '/history', label: 'History', ar: 'السجل', icon: History },
@@ -55,7 +57,9 @@ export default function BottomNav() {
   const [moreOpen, setMoreOpen] = useState(false)
 
   const isMoreActive = moreItems.some(
-    (item) => window.location.hash === `#${item.path}`,
+    (item) =>
+      window.location.hash === `#${item.path}` ||
+      window.location.hash.startsWith(`#${item.path}/`),
   )
 
   return (

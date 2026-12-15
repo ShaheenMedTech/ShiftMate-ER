@@ -369,7 +369,7 @@ export default function Cases() {
         ) : filteredCases.length === 0 ? (
           <section className={`rounded-2xl p-8 ${ui.card}`}>
             <div className="flex flex-col items-center py-10 text-center">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-high">
                 <UserRound size={28} />
               </div>
 
@@ -396,14 +396,14 @@ export default function Cases() {
           </section>
         ) : (
           <section className={`overflow-hidden rounded-2xl ${ui.card}`}>
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-outline-variant">
               {filteredCases.map((item) => (
                 <div
                   key={item.id}
                   className="group flex flex-col gap-4 p-4 transition md:flex-row md:items-center"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-high">
                       <UserRound size={20} />
                     </div>
 
@@ -453,7 +453,7 @@ export default function Cases() {
                         type="button"
                         onClick={() => updateStatus(item, 'completed')}
                         disabled={saving}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium transition hover:bg-white/15 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-surface-high px-3 py-2 text-xs font-medium transition hover:bg-surface-highest disabled:opacity-50"
                       >
                         <Check size={14} />
                         {lang === 'ar' ? 'إكمال' : 'Complete'}
@@ -467,7 +467,7 @@ export default function Cases() {
                       aria-label={
                         lang === 'ar' ? 'حذف الحالة' : 'Delete case'
                       }
-                      className="rounded-lg p-2 text-white/40 transition hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
+                      className="rounded-lg p-2 text-on-surface-variant/70 transition hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
                     >
                       <Trash2 size={16} />
                     </button>
