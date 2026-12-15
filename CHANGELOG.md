@@ -2,6 +2,23 @@
 
 All notable user-facing changes to ShiftMate ER will be documented in this file.
 
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- Clinical tools section (More → Tools) (#50, #51):
+  - ACLS: adult cardiac arrest flow, resus timer with 2-minute CPR cycle and time since epinephrine, event log with copy and undo.
+  - ACLS decision trees for bradycardia, tachycardia, post-ROSC care and ACS, ported from the physician-reviewed ED Quick Reference app (#52).
+  - Trauma checklist following the ATLS 11th edition primary survey (xABCDE), with status per section and adjuncts (#54).
+  - Weight-based drug calculator for 13 drugs (adult and paediatric), each value with a named source (#53, #55).
+- Doses are shown in the desktop app only; the public web version hides them (#52).
+
+### Changed
+
+- New visual identity: midnight blue with clinical teal, in dark and light themes (#49, #51).
+- Bundled offline fonts: Commissioner, Red Hat Display, Spline Sans Mono and IBM Plex Sans Arabic (#49).
+- Light mode: icon tiles, dividers, hover and selected states now follow the theme (#51).
+
 ## [1.1.1] - 2026-11-11
 
 - Improve mobile layouts and update the application icons and desktop binary name (#14, #16).
@@ -27,4 +44,6 @@ All notable user-facing changes to ShiftMate ER will be documented in this file.
 
 - Linux AppImage compatibility
 
+[1.2.0]: https://github.com/ShaheenMedTech/ShiftMate-ER/releases/tag/v1.2.0
+[1.1.1]: https://github.com/ShaheenMedTech/ShiftMate-ER/releases/tag/v1.1.1
 [1.1.0]: https://github.com/ShaheenMedTech/ShiftMate-ER/releases/tag/v1.1.0

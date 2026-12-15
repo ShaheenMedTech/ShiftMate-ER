@@ -14,7 +14,7 @@ https://shaheenmedtech.github.io/ShiftMate-ER/
 
 ## Desktop Release
 
-Latest release: **v1.1.0**
+Latest release: **v1.2.0**
 
 Available for:
 
@@ -26,7 +26,7 @@ Available for:
   - NSIS installer
   - MSI installer
 
-[Download ShiftMate ER v1.1.0 →](https://github.com/ShaheenMedTech/ShiftMate-ER/releases/tag/v1.1.0)
+[Download ShiftMate ER v1.2.0 →](https://github.com/ShaheenMedTech/ShiftMate-ER/releases/tag/v1.2.0)
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
