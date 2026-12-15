@@ -132,7 +132,7 @@ export default function Trauma() {
           className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-medium text-on-primary hover:bg-primary/90"
         >
           {sw.running ? <Pause size={16} /> : <Play size={16} />}
-          {sw.running ? L('Pause', 'إيقاف مؤقت') : L('Start', 'ابدأ')}
+          {sw.running ? L('Pause', 'إيقاف مؤقت') : sw.elapsed > 0 ? L('Resume', 'استئناف') : L('Start', 'ابدأ')}
         </button>
         <button
           type="button"

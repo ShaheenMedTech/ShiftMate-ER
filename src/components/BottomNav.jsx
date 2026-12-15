@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import {
   BarChart3,
   Clock3,
@@ -56,10 +56,11 @@ export default function BottomNav() {
   const { ui, lang } = useApp()
   const [moreOpen, setMoreOpen] = useState(false)
 
+  const { pathname } = useLocation()
+
+  // Re-evaluated on every route change, so "More" stays highlighted on its sub-pages.
   const isMoreActive = moreItems.some(
-    (item) =>
-      window.location.hash === `#${item.path}` ||
-      window.location.hash.startsWith(`#${item.path}/`),
+    (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
   )
 
   return (

@@ -22,10 +22,16 @@ No unit tests yet; QA notes live in `docs/qa/`. Before finishing a change, `npm 
 - `src/lib/auth.js` local-only login in `localStorage['shiftmate_er_user']`.
 - `src/lib/db.js` collections stored as `shiftmate_er_db_<userId>_<collection>`. Never rename these keys — existing users would lose data. Shape changes need a migration.
 - `src-tauri/` desktop shell (identifier `com.shaheenahmed.shiftmateer`). `vite.config.js` uses base `./` for Tauri and `/ShiftMate-ER/` for Pages.
+- Theme: colour tokens are CSS variables in `src/index.css` (`--sm-*`, swapped by `html.light`), used as Tailwind classes (`bg-canvas`, `bg-surface`, `text-on-surface`, `bg-primary`…). Use these, not hard-coded `bg-white/*` or hex colours.
+- Clinical tools: `src/pages/tools/` (`/tools`, `/tools/acls`, `/tools/trauma`, `/tools/drugs`), shared pieces in `src/components/tools.jsx`. Tool state is in memory only, never localStorage.
+  - `aclsTrees.js` is ported verbatim from the physician-reviewed ED Quick Reference app; `drugData.js` holds physician-approved doses, each with a named source. Do not change a clinical string or value without the physician's review.
+  - Doses: `__SHOW_DOSES__` (defined in `vite.config.js`) is true only for Tauri builds; `src/lib/doses.js` hides doses on the web/PWA build.
+- PWA: `vite-plugin-pwa` in `vite.config.js` (disabled for Tauri), icons in `public/icons/`, install card `src/components/InstallApp.jsx`.
 
 ## CI / release
 - `ci.yml`: web build + Tauri Rust checks on PRs/pushes. `deploy.yml`: GitHub Pages on push to `main`. `build.yml`: Tauri release on version tags.
-- Release = bump version in both files, update CHANGELOG.md, tag `vX.Y.Z` (use the `/release-app` skill). Never push tags without the user's OK.
+- Release = bump version in `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`, update CHANGELOG.md, tag `vX.Y.Z` (use the `/release-app` skill). Never push tags without the user's OK. `build.yml` creates a **draft** release; the user publishes it.
+- Remote Claude sessions cannot push tags or edit releases: the user pushes the tag from their own terminal and publishes the draft.
 
 ## Rules
 - Every user-visible string works in English and Arabic; layouts work in RTL and LTR, light and dark.
