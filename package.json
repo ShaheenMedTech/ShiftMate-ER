@@ -21,6 +21,10 @@
     "tauri": "tauri"
   },
   "dependencies": {
+    "@fontsource/commissioner": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/red-hat-display": "^5.3.1",
+    "@fontsource/spline-sans-mono": "^5.3.1",
     "@vitejs/plugin-react": "^6.3.1",
     "date-fns": "^4.1.0",
     "lucide-react": "^1.77.0",

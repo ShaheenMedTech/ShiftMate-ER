@@ -44,7 +44,7 @@ export default function Login() {
           type="button"
           onClick={handleSignIn}
           disabled={loading}
-          className="w-full rounded-xl px-4 py-3 bg-white text-black font-medium disabled:opacity-50"
+          className="w-full rounded-xl px-4 py-3 bg-primary text-on-primary font-medium disabled:opacity-50"
         >
           {loading
             ? 'Signing in...'

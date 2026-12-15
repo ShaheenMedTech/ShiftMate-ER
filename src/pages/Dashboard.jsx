@@ -59,7 +59,7 @@ function EmptyState({ icon: Icon, title, text, action, to, ui }) {
       {action && (
         <Link
           to={to}
-          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-85"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-opacity hover:opacity-85"
         >
           <Plus size={16} />
           {action}
@@ -160,7 +160,7 @@ export default function Dashboard() {
 
           <Link
             to="/cases"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-85"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-opacity hover:opacity-85"
           >
             <Plus size={17} />
             {lang === 'ar' ? 'حالة جديدة' : 'New case'}

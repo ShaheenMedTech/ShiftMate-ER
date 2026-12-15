@@ -191,7 +191,7 @@ export default function Shift() {
                 type="button"
                 onClick={endShift}
                 disabled={saving}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-medium text-black transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-medium text-on-primary transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Square size={17} fill="currentColor" />
                 {saving
@@ -227,7 +227,7 @@ export default function Shift() {
                 type="button"
                 onClick={startShift}
                 disabled={saving}
-                className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-medium text-black transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-medium text-on-primary transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Play size={17} fill="currentColor" />
                 {saving
