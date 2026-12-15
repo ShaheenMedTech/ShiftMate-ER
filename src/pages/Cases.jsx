@@ -276,7 +276,7 @@ export default function Cases() {
               <button
                 type="submit"
                 disabled={!patientName.trim() || saving}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-medium text-black transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-medium text-on-primary transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ClipboardPlus size={17} />
                 {lang === 'ar' ? 'إضافة الحالة' : 'Add case'}

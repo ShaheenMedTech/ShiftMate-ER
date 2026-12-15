@@ -10,74 +10,73 @@ import { translate } from '../i18n'
 const AppCtx = createContext(null)
 
 const DARK_UI = {
-  bg: 'bg-[#070b12]',
-  text: 'text-white',
-  sub: 'text-white/60',
-  faint: 'text-white/40',
+  bg: 'bg-canvas',
+  text: 'text-on-surface',
+  sub: 'text-on-surface-variant',
+  faint: 'text-on-surface-variant/70',
 
-  card: 'bg-white/[0.06] border border-white/10 backdrop-blur-sm',
-  cardSolid: 'bg-[#0d1420] border border-white/10',
+  card: 'bg-surface border border-outline-variant',
+  cardSolid: 'bg-surface border border-outline-variant',
 
   input:
-    'bg-white/[0.06] border border-white/15 text-white placeholder-white/35',
+    'bg-surface-low border border-outline-variant text-on-surface placeholder-on-surface-variant/60 focus:border-primary',
 
-  divider: 'border-white/10',
+  divider: 'border-outline-variant',
 
-  hoverCard: 'hover:bg-white/[0.09]',
+  hoverCard: 'hover:bg-surface-high',
 
-  navBg: 'bg-[#0a0f18]/95 border-white/10',
+  navBg: 'bg-surface-low border-outline-variant',
 
-  iconBg: 'bg-white/10',
-  iconBgHover: 'hover:bg-white/15',
+  iconBg: 'bg-surface-high',
+  iconBgHover: 'hover:bg-surface-highest',
 
   buttonSecondary:
-    'bg-white/[0.06] border border-white/10 text-white hover:bg-white/[0.10]',
+    'bg-surface border border-outline-variant text-on-surface hover:bg-surface-high',
 
-  buttonGhost: 'text-white/60 hover:text-white hover:bg-white/[0.06]',
+  buttonGhost: 'text-on-surface-variant hover:text-on-surface hover:bg-surface-high',
 
-  mutedBg: 'bg-white/[0.04]',
-  selectedBg: 'bg-white/10',
-  selectedBorder: 'border-white/30',
+  mutedBg: 'bg-surface-low',
+  selectedBg: 'bg-primary/15',
+  selectedBorder: 'border-primary/50',
 
   overlay: 'bg-black/60',
 
-  modal: 'bg-[#0d1420] border border-white/10',
+  modal: 'bg-surface-low border border-outline-variant',
 }
 
 const LIGHT_UI = {
-  bg: 'bg-[#f4f6f9]',
-  text: 'text-slate-900',
-  sub: 'text-slate-500',
-  faint: 'text-slate-400',
+  bg: 'bg-canvas',
+  text: 'text-on-surface',
+  sub: 'text-on-surface-variant',
+  faint: 'text-on-surface-variant/70',
 
-  card: 'bg-white border border-slate-200 shadow-sm',
-  cardSolid: 'bg-white border border-slate-200',
+  card: 'bg-surface border border-outline-variant shadow-sm',
+  cardSolid: 'bg-surface border border-outline-variant',
 
   input:
-    'bg-white border border-slate-300 text-slate-900 placeholder-slate-400',
+    'bg-surface-low border border-outline-variant text-on-surface placeholder-on-surface-variant/60 focus:border-primary',
 
-  divider: 'border-slate-200',
+  divider: 'border-outline-variant',
 
-  hoverCard: 'hover:bg-slate-50',
+  hoverCard: 'hover:bg-surface-high',
 
-  navBg: 'bg-white/95 border-slate-200',
+  navBg: 'bg-surface-low border-outline-variant',
 
-  iconBg: 'bg-slate-100',
-  iconBgHover: 'hover:bg-slate-200',
+  iconBg: 'bg-surface-high',
+  iconBgHover: 'hover:bg-surface-highest',
 
   buttonSecondary:
-    'bg-white border border-slate-200 text-slate-800 hover:bg-slate-50',
+    'bg-surface border border-outline-variant text-on-surface hover:bg-surface-high',
 
-  buttonGhost:
-    'text-slate-500 hover:text-slate-900 hover:bg-slate-100',
+  buttonGhost: 'text-on-surface-variant hover:text-on-surface hover:bg-surface-high',
 
-  mutedBg: 'bg-slate-50',
-  selectedBg: 'bg-slate-100',
-  selectedBorder: 'border-slate-300',
+  mutedBg: 'bg-surface-low',
+  selectedBg: 'bg-primary/15',
+  selectedBorder: 'border-primary/50',
 
   overlay: 'bg-slate-900/40',
 
-  modal: 'bg-white border border-slate-200 shadow-xl',
+  modal: 'bg-surface-low border border-outline-variant shadow-xl',
 }
 
 export function AppProvider({ children }) {

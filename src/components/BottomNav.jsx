@@ -39,8 +39,8 @@ function NavItem({ item, ui, lang, onClick }) {
       className={({ isActive }) =>
         `flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs transition md:flex-row md:gap-2 md:px-3 md:text-sm md:justify-start ${
           isActive
-            ? 'bg-white/10 font-medium'
-            : `${ui.sub} hover:bg-white/5`
+            ? 'bg-primary/15 text-primary font-medium'
+            : `${ui.sub} hover:bg-surface-high`
         }`
       }
     >
@@ -78,8 +78,8 @@ export default function BottomNav() {
             onClick={() => setMoreOpen((value) => !value)}
             className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs transition md:flex-row md:gap-2 md:px-3 md:text-sm md:justify-start ${
               isMoreActive || moreOpen
-                ? 'bg-white/10 font-medium'
-                : `${ui.sub} hover:bg-white/5`
+                ? 'bg-primary/15 text-primary font-medium'
+                : `${ui.sub} hover:bg-surface-high`
             }`}
           >
             <MoreHorizontal size={18} />

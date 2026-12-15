@@ -300,7 +300,7 @@ export default function Handover() {
               <button
                 type="submit"
                 disabled={!patient.trim() || !summary.trim() || saving}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-on-primary transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus size={18} />
                 {lang === 'ar'
