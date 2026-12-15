@@ -3,46 +3,33 @@ import { Pill, Search } from 'lucide-react'
 import { useApp } from '../../hooks/useApp'
 import { Page, ToolHeader, ClinicalNotice, Segmented, useL } from '../../components/tools'
 import { SHOW_DOSES } from '../../lib/doses'
+import { CATEGORIES, DRUGS, statedDose, calculatedDose } from './drugData'
 
-// Weight-based calculator shell. Every dose field is intentionally empty (null).
-// TODO(verify): fill dosePerKg (mg/kg), maxDose (mg) and concentration (mg/mL) per drug and
-// population from a named source (e.g. BNF / BNFc, departmental RSI protocol) after clinical review.
-// A card only calculates when all values it needs are present.
-const CATEGORIES = [
-  { id: 'rsi', en: 'RSI', ar: 'التنبيب السريع' },
-  { id: 'pressors', en: 'Vasopressors', ar: 'رافعات الضغط' },
-  { id: 'sedation', en: 'Sedation', ar: 'التهدئة' },
-  { id: 'analgesia', en: 'Analgesia', ar: 'المسكنات' },
-  { id: 'antidotes', en: 'Antidotes', ar: 'الترياقات' },
-]
+function Regimen({ r, weight }) {
+  const { ui } = useApp()
+  const L = useL()
+  const calc = calculatedDose(r, weight)
 
-const empty = { dosePerKg: null, maxDose: null, concentration: null }
-
-const DRUGS = [
-  { id: 'ketamine', cat: 'rsi', name: 'Ketamine', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'etomidate', cat: 'rsi', name: 'Etomidate', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'propofol', cat: 'rsi', name: 'Propofol', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'rocuronium', cat: 'rsi', name: 'Rocuronium', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'suxamethonium', cat: 'rsi', name: 'Suxamethonium', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'noradrenaline', cat: 'pressors', name: 'Noradrenaline', route: 'IV infusion', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'adrenaline-inf', cat: 'pressors', name: 'Adrenaline (infusion)', route: 'IV infusion', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'phenylephrine', cat: 'pressors', name: 'Phenylephrine', route: 'IV', pop: { adult: { ...empty } } },
-  { id: 'midazolam', cat: 'sedation', name: 'Midazolam', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'fentanyl', cat: 'analgesia', name: 'Fentanyl', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'morphine', cat: 'analgesia', name: 'Morphine', route: 'IV', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'naloxone', cat: 'antidotes', name: 'Naloxone', route: 'IV / IM', pop: { adult: { ...empty }, paeds: { ...empty } } },
-  { id: 'flumazenil', cat: 'antidotes', name: 'Flumazenil', route: 'IV', pop: { adult: { ...empty } } },
-]
-
-const fmt = (n) => (Number.isFinite(n) ? Number(n.toFixed(2)).toString() : '—')
-
-function calc(values, weight) {
-  if (!SHOW_DOSES) return { dose: null, volume: null }
-  const { dosePerKg, maxDose, concentration } = values || {}
-  if (dosePerKg == null || !(weight > 0)) return { dose: null, volume: null }
-  let dose = dosePerKg * weight
-  if (maxDose != null) dose = Math.min(dose, maxDose)
-  return { dose, volume: concentration ? dose / concentration : null }
+  return (
+    <div className={`rounded-xl p-3 ${ui.mutedBg}`} dir="ltr">
+      {r.label && <p className="mb-1 text-xs font-medium">{r.label}</p>}
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <p className={`text-[11px] ${ui.sub}`}>{L('Dose', 'الجرعة')}</p>
+          <p className="font-mono text-sm tabular-nums">{statedDose(r)}</p>
+        </div>
+        <div>
+          <p className={`text-[11px] ${ui.sub}`}>{L('For this weight', 'لهذا الوزن')}</p>
+          <p className="font-mono text-sm font-semibold tabular-nums text-primary">
+            {calc ? calc.text : r.kind === 'perKg' || r.kind === 'rateKg' ? '—' : L('Not weight-based', 'غير مرتبطة بالوزن')}
+          </p>
+          {calc?.capped && <p className="text-[11px] text-amber-500">{L('Capped at maximum', 'وصلت للحد الأقصى')}</p>}
+        </div>
+      </div>
+      {r.note && <p className={`mt-2 text-xs ${ui.sub}`}>{r.note}</p>}
+      <p className={`mt-2 text-[11px] ${ui.faint}`}>Source: {r.source}</p>
+    </div>
+  )
 }
 
 export default function Drugs() {
@@ -58,19 +45,10 @@ export default function Drugs() {
 
   const list = useMemo(
     () =>
-      DRUGS.filter((d) => d.pop[pop])
+      DRUGS.filter((d) => d[pop] !== undefined)
         .filter((d) => cat === 'all' || d.cat === cat)
         .filter((d) => d.name.toLowerCase().includes(q.trim().toLowerCase())),
     [pop, cat, q],
-  )
-
-  const field = (label, value, unit) => (
-    <div className={`rounded-lg px-3 py-2 ${ui.mutedBg}`}>
-      <p className={`text-[11px] ${ui.sub}`}>{label}</p>
-      <p className="font-mono text-sm tabular-nums">
-        {value} <span className={ui.sub}>{unit}</span>
-      </p>
-    </div>
   )
 
   return (
@@ -83,8 +61,8 @@ export default function Drugs() {
       <ClinicalNotice>
         {SHOW_DOSES
           ? L(
-              'Dose values are empty until reviewed and entered from a named source.',
-              'قيم الجرعات فارغة حتى تُراجَع وتُدخَل من مصدر معتمد.',
+              'Check the weight basis (ideal or total body weight) and your local concentrations. Volumes are not calculated.',
+              'تحقّق من أساس الوزن (المثالي أو الكلي) ومن التراكيز المتوفرة محلياً. الحجم بالمل غير محسوب.',
             )
           : L(
               'Doses are hidden in the web version. Use the desktop app or your departmental protocol.',
@@ -153,8 +131,7 @@ export default function Drugs() {
 
       <div className="grid gap-3">
         {list.map((d) => {
-          const v = d.pop[pop]
-          const r = calc(v, validWeight ? w : 0)
+          const regimens = d[pop]
           const catLabel = CATEGORIES.find((c) => c.id === d.cat)
           return (
             <article key={d.id} className={`rounded-2xl p-4 ${ui.card}`}>
@@ -165,18 +142,19 @@ export default function Drugs() {
                     {lang === 'ar' ? catLabel.ar : catLabel.en} · <span dir="ltr">{d.route}</span>
                   </p>
                 </div>
-                {v.dosePerKg == null && (
+                {(!regimens || !SHOW_DOSES) && (
                   <span className="shrink-0 rounded-full bg-amber-500/15 px-2.5 py-1 text-xs text-amber-500">
-                    {L('Pending review', 'بانتظار المراجعة')}
+                    {!SHOW_DOSES ? L('Hidden on web', 'مخفية في الويب') : L('No reviewed value', 'لا توجد قيمة معتمدة')}
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {field(L('Dose / kg', 'الجرعة / كغ'), SHOW_DOSES ? fmt(v.dosePerKg ?? NaN) : '—', 'mg/kg')}
-                {field(L('Concentration', 'التركيز'), SHOW_DOSES ? fmt(v.concentration ?? NaN) : '—', 'mg/mL')}
-                {field(L('Dose', 'الجرعة'), fmt(r.dose ?? NaN), 'mg')}
-                {field(L('Volume', 'الحجم'), fmt(r.volume ?? NaN), 'mL')}
-              </div>
+              {SHOW_DOSES && regimens && (
+                <div className="grid gap-2">
+                  {regimens.map((r, i) => (
+                    <Regimen key={i} r={r} weight={validWeight ? w : 0} />
+                  ))}
+                </div>
+              )}
             </article>
           )
         })}
