@@ -6,7 +6,7 @@ Security fixes are currently focused on the latest published release and the cur
 
 | Version | Supported |
 | --- | --- |
-| 1.1.x | Yes |
+| 1.2.x | Yes |
 | Earlier versions | Best effort |
 
 ## Intended Use and Clinical Safety
@@ -24,6 +24,7 @@ The current application stores its records locally using browser/WebView `localS
 Important limitations of the current implementation:
 
 - Application records are stored locally on the device/browser profile.
+- The installable web app (PWA) caches the application code and assets for offline use. It does not send records anywhere.
 - The current storage layer does **not provide application-level encryption at rest**.
 - The current local sign-in/session mechanism is **not identity-grade authentication or access control**.
 - Data may remain on the device until it is explicitly removed or the relevant application/browser storage is cleared.

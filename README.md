@@ -12,6 +12,15 @@ ShiftMate ER is available as both a **web application** and a **cross-platform d
 
 https://shaheenmedtech.github.io/ShiftMate-ER/
 
+## Install on a Phone
+
+Open the [live demo](https://shaheenmedtech.github.io/ShiftMate-ER/) and install it:
+
+- Android (Chrome): menu ⋮ → **Install app**
+- iPhone (Safari): Share → **Add to Home Screen**
+
+After the first open it works offline. Settings → **Install on your phone** shows the same steps.
+
 ## Desktop Release
 
 Latest release: **v1.2.0**
@@ -35,6 +44,8 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 - Shift management
 - Cases, tasks, notes, and reminders
 - Clinical handover management
+- Clinical tools: ACLS algorithms with a resus timer, trauma checklist (ATLS 11, xABCDE) and a weight-based drug calculator
+- Installable phone app (PWA) that works offline
 - Arabic / English
 - RTL / LTR
 - Light / Dark themes
@@ -61,6 +72,8 @@ The current storage and session model:
 - does not provide application-level encryption at rest
 - does not provide identity-grade authentication or access control
 - may leave locally stored records accessible to users or processes with sufficient access to the same device, operating-system account, browser profile, application data, backups, or developer tools
+
+Drug doses are shown only in the desktop app. The web and phone versions hide them. Every dose in the calculator names its source; always check it against your local protocol.
 
 **Do not use the current public build to store real identifiable patient information, protected health information, credentials, secrets, or other sensitive production clinical data.**
 

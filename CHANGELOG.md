@@ -2,6 +2,23 @@
 
 All notable user-facing changes to ShiftMate ER will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Installable, offline-capable phone app (PWA) with an "Install on your phone" card in Settings (#65).
+
+### Fixed
+
+- Desktop app now appears in the Linux app menu (desktop entry had no category); window title reads "ShiftMate ER" (#64).
+- "More" stays highlighted on its sub-pages, including the clinical tools.
+- Trauma checklist timer shows "Resume" after a pause.
+
+### Security
+
+- Build tooling: override `glob` used by `workbox-build` to a patched version (moderate advisories, build-time only).
+- Dependency updates: lucide-react, react-router-dom, vite, postcss, @tauri-apps/cli, tauri, serde, serde_json.
+
 ## [1.2.0] - 2026-12-15
 
 ### Added
