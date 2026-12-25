@@ -38,6 +38,16 @@ jobs:
       - name: Build web application
         run: npm run build
 
+      - name: Check that the web build has no doses
+        run: npm run check:doses
+
+      - name: Check that the desktop frontend keeps its doses
+        env:
+          TAURI_ENV_PLATFORM: linux
+        run: |
+          npx vite build --outDir "$RUNNER_TEMP/desktop-dist"
+          node scripts/check-doses.mjs "$RUNNER_TEMP/desktop-dist" --desktop
+
   tauri:
     name: Tauri check
     runs-on: ubuntu-22.04

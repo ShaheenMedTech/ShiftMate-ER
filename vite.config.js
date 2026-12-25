@@ -1,12 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import stripDoses from './scripts/strip-doses-plugin.mjs'
 
 const isTauri = !!process.env.TAURI_ENV_PLATFORM
 
 export default defineConfig({
   plugins: [
     react(),
+    // Web build only: keeps dose values out of the published files.
+    !isTauri && stripDoses(),
     // Installable, offline-capable web app (GitHub Pages only; not used inside the desktop app).
     VitePWA({
       disable: isTauri,

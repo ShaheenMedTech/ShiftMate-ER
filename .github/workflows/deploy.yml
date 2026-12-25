@@ -38,6 +38,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check that the web build has no doses
+        run: npm run check:doses
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

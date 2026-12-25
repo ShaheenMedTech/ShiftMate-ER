@@ -3,7 +3,7 @@ import { RotateCcw, Undo2 } from 'lucide-react'
 import { useApp } from '../../hooks/useApp'
 import { useL } from '../../components/tools'
 import { TREES } from './aclsTrees'
-import { SHOW_DOSES, redactDoses } from '../../lib/doses'
+import { DOSE_PLACEHOLDER, SHOW_DOSES, redactDoses } from '../../lib/doses'
 
 const TONES = {
   crit: 'border-red-500/40 bg-red-500/10',
@@ -19,8 +19,7 @@ export default function DecisionTree({ treeId }) {
   const [node, setNode] = useState(tree.start)
   const [path, setPath] = useState([])
   const n = tree.nodes[node]
-  const hide = '[dose per protocol]'
-  const r = (t) => redactDoses(t, hide)
+  const r = (t) => redactDoses(t, DOSE_PLACEHOLDER)
 
   const DoseChips = ({ items }) => {
     if (!items || items.length === 0) return null
