@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/src/pages/tools/drugData.js)",
+      "Edit(/src/pages/tools/aclsTrees.js)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "command": "cd \"$CLAUDE_PROJECT_DIR\" && { npm run -s build -- --logLevel warn && npm run -s check:doses; } >&2 || exit 2"
+      }]
+    }]
+  }
+}
