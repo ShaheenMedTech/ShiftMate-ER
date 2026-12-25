@@ -8,6 +8,7 @@ Repo: `ShaheenMedTech/ShiftMate-ER` · version in `package.json` and `src-tauri/
 npm ci               # install
 npm run dev          # Vite dev server (web)
 npm run build        # production web build -> dist/
+npm run check:doses  # after a web build: fails if dist/ contains doses
 npm run tauri dev    # desktop app in dev mode
 npm run tauri build  # desktop bundles (needs Rust + Linux deps)
 cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
@@ -25,7 +26,7 @@ No unit tests yet; QA notes live in `docs/qa/`. Before finishing a change, `npm 
 - Theme: colour tokens are CSS variables in `src/index.css` (`--sm-*`, swapped by `html.light`), used as Tailwind classes (`bg-canvas`, `bg-surface`, `text-on-surface`, `bg-primary`…). Use these, not hard-coded `bg-white/*` or hex colours.
 - Clinical tools: `src/pages/tools/` (`/tools`, `/tools/acls`, `/tools/trauma`, `/tools/drugs`), shared pieces in `src/components/tools.jsx`. Tool state is in memory only, never localStorage.
   - `aclsTrees.js` is ported verbatim from the physician-reviewed ED Quick Reference app; `drugData.js` holds physician-approved doses, each with a named source. Do not change a clinical string or value without the physician's review.
-  - Doses: `__SHOW_DOSES__` (defined in `vite.config.js`) is true only for Tauri builds; `src/lib/doses.js` hides doses on the web/PWA build.
+  - Doses: `__SHOW_DOSES__` (defined in `vite.config.js`) is true only for Tauri builds. For the web/PWA build, `scripts/strip-doses-plugin.mjs` removes doses from `aclsTrees.js` and `drugData.js` before bundling. Keep doses in those two files only. They are still readable in this public repo's source.
 - PWA: `vite-plugin-pwa` in `vite.config.js` (disabled for Tauri), icons in `public/icons/`, install card `src/components/InstallApp.jsx`.
 
 ## CI / release

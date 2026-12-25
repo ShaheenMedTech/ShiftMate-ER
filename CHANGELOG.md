@@ -16,6 +16,7 @@ All notable user-facing changes to ShiftMate ER will be documented in this file.
 
 ### Security
 
+- Web version: drug doses are now removed from the published files. Before, they were hidden on screen but still present in the site's JavaScript. The desktop app is unchanged.
 - Build tooling: override `glob` used by `workbox-build` to a patched version (moderate advisories, build-time only).
 - Dependency updates: lucide-react, react-router-dom, vite, postcss, @tauri-apps/cli, tauri, serde, serde_json.
 
